@@ -1,0 +1,138 @@
+<!doctype html>
+<html>
+<head>
+  <link rel="stylesheet" href="/styles folder/style.css">
+  <link rel="stylesheet" href="/styles folder/general.css">
+  <link rel="stylesheet" href="/styles folder/footer.css">
+  <link rel="stylesheet" href="/styles folder/nav.css">
+  <link rel="stylesheet" href="/styles folder/product-container.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles folder/image-header-style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+  <div class="header">
+    <div class="left-header">
+      <img class="logo-png" src="pictures/amazon-logo-white.png">
+      <img class="logo-png2" src="pictures/amazon-mobile-logo-white.png">
+    </div>
+    <div class="middle-header">
+      <input class="search-bar" type="text" placeholder="Search">
+      <button class="search-button">
+        <img class="search-button-image" src="pictures/search-icon.png">
+      </button>
+    </div>
+    <div class="right-header">
+      <img class="home-menu" src="pictures/hamburger-menu.png">
+      <div class="return-order" id="auth-nav" style="cursor:pointer;">
+        <span class="return" id="auth-greeting">Hello, sign in</span>
+        <span class="orders" id="auth-action">Account & Lists</span>
+      </div>
+      <div class="amazon-cart-icon">
+        <div class="cart-notification">0</div>
+        <a href="/checkout"><img class="cart-icon-image" src="pictures/cart-icon.png"></a>
+        <div class="cart-menu">Cart</div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-select">
+    <div class=" div-class-nav div-special"> <img src="pictures/hamburger-menu.png">
+      <a href="#">All</a>
+    </div>
+    <div class=" div-class-nav"><a href="#">Fresh</a></div>
+    <div class=" div-class-nav"><a href="#">Mx Player</a></div>
+    <div class=" div-class-nav"><a href="#">Sell</a></div>
+    <div class=" div-class-nav"><a href="#">Bestsellers</a></div>
+    <div class=" div-class-nav"><a href="#">Today's Deals</a></div>
+    <div class=" div-class-nav"><a href="#">Mobiles</a></div>
+    <div class=" div-class-nav"><a href="#">Customers Service</a></div>
+    <div class=" div-class-nav"><a href="#">New Releases</a></div>
+    <div class=" div-class-nav"><a href="#">Prime</a></div>
+    <div class=" div-class-nav"><a href="#">Fashion</a></div>
+    <div class=" div-class-nav"><a href="#">Amazon Pay</a></div>
+    <div class=" div-class-nav"><a href="#">Electornics</a></div>
+    <div class=" div-class-nav" id="nav-11"><a href="#">Home & Kitchen</a></div>
+    <div class=" div-class-nav" id="nav-10"><a href="#">Computers</a></div>
+  </div>
+  <div class="js-menu-bar-selector"></div>
+  <button class="button1"><span class="material-symbols-outlined">chevron_left</span></button>
+  <button class="button2"><span class="material-symbols-outlined">chevron_right</span></button>
+  <div class="slider-viewport">
+    <div class="header-image">
+      <img class="common-image" src="images/header image/3000x1200_5._CB771780894_.jpg">
+      <img class="common-image" src="images/header image/af_unrec_h1._CB786855017_.jpg">
+      <img class="common-image" src="images/header image/Frame_2147205288._CB786510766_.jpg">
+      <img class="common-image" src="images/header image/Frame_2147205289._CB786510766_.jpg">
+      <img class="common-image" src="images/header image/Homepage_DesktopHeroTemplate_3000x1200_1._CB786892164_.jpg">
+    </div>
+  </div>
+  <div class="main-container"></div>
+  <div class="footer-div">
+    <div class="back-to-top"><button class="js-top-button">Back to top</button></div>
+    <div class="main-footer">
+      <div class="main-footer-first">
+        <p>Get to Know Us</p>
+        <a href="#">About Amazon</a>
+        <a href="#">Careers</a>
+        <a href="#">Press Releases</a>
+        <a href="#">Amazon Science</a>
+      </div>
+      <div class="main-footer-first">
+        <p>Connect with Us</p>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+      </div>
+      <div class="main-footer-first">
+        <p>Make Money with Us</p>
+        <a href="#">Sell on Amazon</a>
+        <a href="#">Sell under Amazon Accelerator</a>
+        <a href="#">Protect and Build Your Brand</a>
+        <a href="#">Amazon Global Selling</a>
+        <a href="#">Supply to Amazon</a>
+        <a href="#">Become an Affiliate</a>
+        <a href="#">Fulfilment by Amazon</a>
+        <a href="#">Advertise Your Products</a>
+        <a href="#">Amazon Pay on Merchants</a>
+      </div>
+      <div class="main-footer-first">
+        <p>Let Us Help You</p>
+        <a href="#">Your Account</a>
+        <a href="#">Returns Centre</a>
+        <a href="#">Recalls and Product Safety Alerts</a>
+        <a href="#">100% Purchase Protection</a>
+        <a href="#">Amazon App Download</a>
+        <a href="#">Help</a>
+      </div>
+   </div>
+  </div>
+  <script type="module" src="/script folder/script.js"></script>
+   <script src="/script folder/slider.js"></script>
+  
+ 
+  <script type="module">
+    import { isLoggedIn, getUser, logout } from '/script folder/auth.js';
+    const greeting = document.getElementById('auth-greeting');
+    const action   = document.getElementById('auth-action');
+    const authNav  = document.getElementById('auth-nav');
+
+    function updateAuthUI() {
+      if (isLoggedIn()) {
+        const user = getUser();
+        greeting.textContent = `Hello, ${user ? user.name.split(' ')[0] : 'User'}`;
+        action.textContent   = 'Sign out';
+        authNav.onclick = async () => {
+          await logout();
+          window.location.reload();
+        };
+      } else {
+        greeting.textContent = 'Hello, sign in';
+        action.textContent   = 'Account & Lists';
+        authNav.onclick = () => window.location.href = '/login';
+      }
+    }
+    updateAuthUI();
+  </script>
+</body>
+
+</html>

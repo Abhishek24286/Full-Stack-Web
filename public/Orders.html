@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link rel="stylesheet" href="/styles folder/order.css">
+  <link rel="stylesheet" href="/styles folder/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+  <div class="header">
+    <div class="left-header">
+      <img class="logo-png" src="/pictures/amazon-logo-white.png">
+      <img class="logo-png2" src="/pictures/amazon-mobile-logo-white.png">
+    </div>
+    <div class="middle-header">
+      <input class="search-bar" type="text" placeholder="Search">
+      <button class="search-button">
+        <img class="search-button-image" src="/pictures/search-icon.png">
+      </button>
+    </div>
+    <div class="right-header">
+      <img class="home-menu" src="/pictures/hamburger-menu.png">
+      <div class="return-order">
+        <span class="return">Returns</span>
+        <span class="orders">& Orders</span>
+      </div>
+      <div class="amazon-cart-icon">
+        <div class="cart-notification">0</div>
+        <a href="/checkout"><img class="cart-icon-image" src="/pictures/cart-icon.png"></a>
+        <div class="cart-menu">Cart</div>
+      </div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="order-div">Your Orders</div>
+    <div class="order-content-grid">
+     
+    </div>
+  </div>
+  <script src="/script folder/order.js" type="module"></script>
+  <script type="module">
+    import { getOrders, cancelOrder } from '/script folder/api-checkout.js';
+    import { isLoggedIn, getUser } from '/script folder/auth.js';
+
+    async function loadOrders() {
+      const grid = document.querySelector('.order-content-grid');
+
+      if (!isLoggedIn()) {
+        grid.innerHTML = `
+          <div style="padding:24px;text-align:center;">
+            <p style="font-size:1.1rem;margin-bottom:12px;">Please sign in to view your orders.</p>
+            <a href="/login" style="background:#f0c14b;border:1px solid #a88734;padding:8px 20px;border-radius:3px;text-decoration:none;color:#111;">Sign In</a>
+          </div>`;
+        return;
+      }
+
+      const data = await getOrders();
+
+      if (!data.success || data.orders.length === 0) {
+        grid.innerHTML = `<div style="padding:24px;text-align:center;color:#555;">No orders found. <a href="/" style="color:#0066c0;">Continue shopping</a></div>`;
+        return;
+      }
+
+      const statusColors = {
+        pending: '#f0ad4e', processing: '#5bc0de', shipped: '#5cb85c',
+        delivered: '#337ab7', cancelled: '#d9534f'
+      };
+
+      grid.innerHTML = data.orders.map(order => `
+        <div class="order-card" style="border:1px solid #ddd;border-radius:4px;margin-bottom:20px;overflow:hidden;">
+          <div style="background:#f5f5f5;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid #ddd;">
+            <div>
+              <span style="font-size:.8rem;color:#555;">ORDER PLACED</span><br>
+              <strong>${new Date(order.orderDate).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}</strong>
+            </div>
+            <div>
+              <span style="font-size:.8rem;color:#555;">TOTAL</span><br>
+              <strong>Rs ${order.total}</strong>
+            </div>
+            <div>
+              <span style="font-size:.8rem;color:#555;">ORDER #</span><br>
+              <strong style="font-size:.8rem;">${order.orderNumber}</strong>
+            </div>
+            <div>
+              <span style="background:${statusColors[order.status]||'#aaa'};color:#fff;padding:3px 10px;border-radius:12px;font-size:.8rem;font-weight:600;">${order.status.toUpperCase()}</span>
+            </div>
+          </div>
+          <div style="padding:14px 18px;">
+            <p style="color:#007600;font-weight:600;margin-bottom:10px;">
+              Delivery by ${new Date(order.deliveryDate).toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'long'})}
+            </p>
+            ${order.items.map(item => `
+              <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:10px;">
+                <img src="https://amazon-product-api-1.onrender.com/${item.image}" style="width:70px;height:70px;object-fit:contain;border:1px solid #eee;border-radius:4px;" onerror="this.style.display='none'">
+                <div>
+                  <div style="font-weight:600;margin-bottom:4px;">${item.name}</div>
+                  <div style="color:#555;font-size:.85rem;">Qty: ${item.quantity} &nbsp;|&nbsp; Rs ${(item.priceCents / 100).toFixed(2)} each</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div style="padding:10px 18px;border-top:1px solid #eee;display:flex;gap:10px;flex-wrap:wrap;">
+            ${['pending','processing'].includes(order.status) ? `
+              <button onclick="handleCancel('${order.id}')" style="background:#fff;border:1px solid #d9534f;color:#d9534f;padding:6px 14px;border-radius:3px;cursor:pointer;font-size:.85rem;">Cancel Order</button>
+            ` : ''}
+            <a href="/" style="background:#f0c14b;border:1px solid #a88734;color:#111;padding:6px 14px;border-radius:3px;text-decoration:none;font-size:.85rem;">Buy Again</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.handleCancel = async (orderId) => {
+      if (!confirm('Cancel this order?')) return;
+      const data = await cancelOrder(orderId);
+      if (data.success) {
+        alert('Order cancelled.');
+        loadOrders();
+      } else {
+        alert(data.message || 'Could not cancel order.');
+      }
+    };
+
+    loadOrders();
+  </script>
+</body>
+
+</html>

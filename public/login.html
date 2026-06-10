@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon - Sign In</title>
+  <link rel="stylesheet" href="/styles folder/style.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #eaeded; font-family: Arial, sans-serif; }
+ 
+    .auth-header {
+      background: #131921;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 0;
+    }
+    .auth-header img { height: 35px; cursor: pointer; }
+ 
+    .auth-card {
+      max-width: 350px;
+      margin: 20px auto;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 24px;
+    }
+ 
+    .auth-card h1 { font-size: 1.5rem; font-weight: 400; margin-bottom: 16px; }
+ 
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #a9a9a9;
+      border-radius: 3px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .form-group input:focus { border-color: #e77600; box-shadow: 0 0 0 2px #f5c87880; }
+ 
+    .btn-primary {
+      width: 100%;
+      padding: 9px;
+      background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+      border: 1px solid #a88734;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+    .btn-primary:hover { background: linear-gradient(to bottom, #f5d78e, #eeb933); }
+ 
+    .divider { text-align: center; margin: 16px 0; color: #767676; font-size: 0.8rem; }
+    .divider::before, .divider::after {
+      content: '';
+      display: inline-block;
+      width: 35%;
+      height: 1px;
+      background: #ddd;
+      vertical-align: middle;
+      margin: 0 8px;
+    }
+ 
+    .toggle-link {
+      text-align: center;
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+    .toggle-link a { color: #0066c0; text-decoration: none; cursor: pointer; }
+    .toggle-link a:hover { text-decoration: underline; color: #c45500; }
+ 
+    .msg { padding: 10px; border-radius: 3px; font-size: 0.85rem; margin-bottom: 12px; display: none; }
+    .msg.error { background: #fff3cd; border: 1px solid #ffc107; color: #856404; display: block; }
+    .msg.success { background: #d4edda; border: 1px solid #28a745; color: #155724; display: block; }
+ 
+    .terms {
+      font-size: 0.75rem;
+      color: #555;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+    .terms a { color: #0066c0; text-decoration: none; }
+ 
+    #signup-form { display: none; }
+  </style>
+</head>
+<body>
+ 
+<div class="auth-header">
+  <a href="/"><img src="/pictures/amazon-logo-white.png" onerror="this.style.display='none'">
+  <span style="color:white;font-size:1.5rem;font-weight:bold;" id="logo-fallback"></span></a>
+</div>
+ 
+<div class="auth-card">
+ 
+  <!-- Login Form -->
+  <div id="login-form">
+    <h1>Sign in</h1>
+    <div class="msg" id="login-msg"></div>
+ 
+    <div class="form-group">
+      <label for="login-email">Email</label>
+      <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email">
+    </div>
+    <div class="form-group">
+      <label for="login-password">Password</label>
+      <input type="password" id="login-password" placeholder="At least 6 characters" autocomplete="current-password">
+    </div>
+    <button class="btn-primary" id="login-btn">Sign in</button>
+ 
+    <p class="terms">
+      By continuing, you agree to Amazon's
+      <a href="#">Conditions of Use</a> and
+      <a href="#">Privacy Notice</a>.
+    </p>
+    <div class="divider">New to Amazon?</div>
+    <button class="btn-primary" id="go-signup-btn" style="background:linear-gradient(to bottom,#f3f4f4,#e7e9ec);border-color:#adb1b8;">
+      Create your Amazon account
+    </button>
+  </div>
+ 
+  <!-- Signup Form -->
+  <div id="signup-form">
+    <h1>Create account</h1>
+    <div class="msg" id="signup-msg"></div>
+ 
+    <div class="form-group">
+      <label for="signup-name">Your name</label>
+      <input type="text" id="signup-name" placeholder="First and last name" autocomplete="name">
+    </div>
+    <div class="form-group">
+      <label for="signup-phone">Mobile number</label>
+      <input type="tel" id="signup-phone" placeholder="10-digit number" autocomplete="tel">
+    </div>
+    <div class="form-group">
+      <label for="signup-email">Email</label>
+      <input type="email" id="signup-email" placeholder="you@example.com" autocomplete="email">
+    </div>
+    <div class="form-group">
+      <label for="signup-password">Password</label>
+      <input type="password" id="signup-password" placeholder="At least 6 characters" autocomplete="new-password">
+    </div>
+ 
+    <button class="btn-primary" id="signup-btn">Create your Amazon account</button>
+ 
+    <p class="terms">
+      By creating an account, you agree to Amazon's
+      <a href="#">Conditions of Use</a> and
+      <a href="#">Privacy Notice</a>.
+    </p>
+    <div class="divider">Already have an account?</div>
+    <button class="btn-primary" id="go-login-btn" style="background:linear-gradient(to bottom,#f3f4f4,#e7e9ec);border-color:#adb1b8;">
+      Sign in
+    </button>
+  </div>
+ 
+</div>
+ 
+<script type="module">
+  import { signup, login } from '/script folder/auth.js';
+  import { syncCartToBackend } from '/script folder/cart.js';
+ 
+  // If already logged in, redirect home
+  if (localStorage.getItem('authToken')) {
+    window.location.href = '/';
+  }
+ 
+  const loginForm  = document.getElementById('login-form');
+  const signupForm = document.getElementById('signup-form');
+  const loginMsg   = document.getElementById('login-msg');
+  const signupMsg  = document.getElementById('signup-msg');
+ 
+  // Ensure correct initial state
+  loginForm.style.display  = 'block';
+  signupForm.style.display = 'none';
+ 
+  function showMsg(el, text, type) {
+    el.textContent = text;
+    el.className   = `msg ${type}`;
+  }
+ 
+  // Toggle forms
+  document.getElementById('go-signup-btn').addEventListener('click', () => {
+    loginForm.style.display  = 'none';
+    signupForm.style.display = 'block';
+  });
+  document.getElementById('go-login-btn').addEventListener('click', () => {
+    signupForm.style.display = 'none';
+    loginForm.style.display  = 'block';
+  });
+ 
+  // Login
+  document.getElementById('login-btn').addEventListener('click', async () => {
+    const email    = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+ 
+    if (!email || !password) {
+      return showMsg(loginMsg, 'Please enter your email and password.', 'error');
+    }
+ 
+    const btn = document.getElementById('login-btn');
+    btn.disabled    = true;
+    btn.textContent = 'Signing in...';
+ 
+    const data = await login({ email, password });
+ 
+    if (data.success) {
+      showMsg(loginMsg, 'Logged in! Redirecting...', 'success');
+      await syncCartToBackend();
+      setTimeout(() => window.location.href = '/', 800);
+    } else {
+      showMsg(loginMsg, data.message || 'Login failed.', 'error');
+      btn.disabled    = false;
+      btn.textContent = 'Sign in';
+    }
+  });
+ 
+  // Signup
+  document.getElementById('signup-btn').addEventListener('click', async () => {
+    const name     = document.getElementById('signup-name').value.trim();
+    const phone    = document.getElementById('signup-phone').value.trim();
+    const email    = document.getElementById('signup-email').value.trim();
+    const password = document.getElementById('signup-password').value;
+ 
+    if (!name || !email || !password) {
+      return showMsg(signupMsg, 'Name, email and password are required.', 'error');
+    }
+ 
+    const btn = document.getElementById('signup-btn');
+    btn.disabled    = true;
+    btn.textContent = 'Creating account...';
+ 
+    const data = await signup({ name, email, phone, password });
+ 
+    if (data.success) {
+      showMsg(signupMsg, 'Account created! Redirecting...', 'success');
+      await syncCartToBackend();
+      setTimeout(() => window.location.href = '/', 800);
+    } else {
+      showMsg(signupMsg, data.message || 'Signup failed.', 'error');
+      btn.disabled    = false;
+      btn.textContent = 'Create your Amazon account';
+    }
+  });
+</script>
+ 
+</body>
+</html>
